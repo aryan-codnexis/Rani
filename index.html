@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Rani | A Little Universe of Love</title>
+  <meta name="description" content="A romantic surprise made with love, memories and promises for Rani.">
+  <meta name="theme-color" content="#120611">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="512.png">
+  <link rel="apple-touch-icon" href="192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@300;400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #fff8fc;
+      --muted: #cbb4c2;
+      --wine: #120611;
+      --rose: #ff5d9e;
+      --blush: #ffc1d8;
+      --gold: #edc58b;
+      --line: rgba(255, 255, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-width: 320px;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: "Manrope", sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 79, 154, .16), transparent 24rem),
+        radial-gradient(circle at 90% 38%, rgba(134, 62, 177, .16), transparent 28rem),
+        linear-gradient(145deg, #090208 0%, #150710 55%, #080208 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      opacity: .12;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+    }
+
+    ::selection { background: var(--rose); color: white; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #090208; }
+    ::-webkit-scrollbar-thumb { background: #74334f; border-radius: 20px; }
+
+    .progress {
+      position: fixed;
+      inset: 0 auto auto 0;
+      z-index: 1000;
+      width: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #ff4f98, #ffd1e4);
+    }
+
+    .navbar {
+      position: fixed;
+      z-index: 100;
+      top: 18px;
+      left: 50%;
+      width: min(1120px, calc(100% - 36px));
+      height: 58px;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 8px 7px 20px;
+      border: 1px solid var(--line);
+      border-radius: 40px;
+      background: rgba(20, 7, 16, .72);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .22);
+    }
+
+    .brand {
+      color: white;
+      text-decoration: none;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 23px;
+      font-weight: 700;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .4px;
+      padding: 12px 14px;
+      border-radius: 30px;
+      transition: .25s;
+    }
+    .nav-links a:hover { color: white; background: rgba(255,255,255,.07); }
+
+    .music {
+      border: 0;
+      height: 44px;
+      min-width: 44px;
+      padding: 0 15px;
+      border-radius: 30px;
+      color: white;
+      background: linear-gradient(135deg, #ff528f, #b82068);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(255, 56, 139, .22);
+    }
+
+    section {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 110px 6%;
+      overflow: hidden;
+    }
+
+    .hero { text-align: center; }
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border: 1px solid rgba(255, 181, 211, .09);
+      border-radius: 50%;
+      box-shadow: 0 0 90px rgba(255, 77, 150, .06);
+    }
+    .hero::before { left: -220px; top: 18%; }
+    .hero::after { right: -250px; bottom: 8%; }
+
+    .hero-inner { position: relative; z-index: 2; max-width: 980px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--blush);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+    }
+    .eyebrow::before, .eyebrow::after { content: ""; width: 28px; height: 1px; background: #ff86b4; }
+
+    .hero h1 {
+      margin: 22px 0 10px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(92px, 16vw, 180px);
+      line-height: .82;
+      letter-spacing: -5px;
+      background: linear-gradient(100deg, #fff 10%, #ffc0d8 52%, #fff 92%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 18px 38px rgba(255, 72, 145, .12));
+    }
+
+    .script {
+      margin: 12px 0 22px;
+      color: var(--gold);
+      font-family: "Sacramento", cursive;
+      font-size: clamp(38px, 6vw, 64px);
+      line-height: 1;
+      transform: rotate(-2deg);
+    }
+
+    .hero-copy {
+      max-width: 700px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: clamp(14px, 2vw, 17px);
+      line-height: 1.9;
+    }
+
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 20px;
+      border: 1px solid var(--line);
+      border-radius: 50px;
+      color: white;
+      background: rgba(255,255,255,.06);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .3s ease;
+    }
+    .btn.primary {
+      border: 0;
+      background: linear-gradient(135deg, #ff5b9d, #a91d60);
+      box-shadow: 0 16px 36px rgba(255, 64, 140, .2);
+    }
+    .btn:hover { transform: translateY(-4px); border-color: rgba(255, 174, 206, .35); }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 25px;
+      color: #a98e9c;
+      font-size: 9px;
+      letter-spacing: 3px;
+    }
+    .scroll-cue span { display: block; margin-top: 7px; font-size: 18px; animation: float 1.8s ease-in-out infinite; }
+    @keyframes float { 50% { transform: translateY(7px); } }
+
+    .heading { max-width: 760px; text-align: center; margin-bottom: 42px; }
+    .heading .chapter { color: #ff91bc; font-size: 10px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; }
+    .heading h2 {
+      margin: 8px 0 12px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(48px, 8vw, 76px);
+      line-height: 1;
+    }
+    .heading p { color: var(--muted); line-height: 1.8; font-size: 14px; }
+
+    .glass {
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.035));
+      box-shadow: 0 24px 70px rgba(0,0,0,.28);
+      backdrop-filter: blur(16px);
+    }
+
+    .cards { width: min(1120px, 100%); display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { min-height: 255px; padding: 34px 30px; border-radius: 26px; transition: .35s; }
+    .card:hover { transform: translateY(-8px); border-color: rgba(255, 143, 190, .34); }
+    .card-number { color: #ff82b1; font-family: "Cormorant Garamond", serif; font-size: 13px; }
+    .card .icon { margin: 26px 0 14px; font-size: 42px; }
+    .card h3 { font-family: "Cormorant Garamond", serif; font-size: 30px; color: #ffd1e3; }
+    .card p { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+
+    .gallery { width: min(1120px, 100%); display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .photo {
+      position: relative;
+      grid-column: span 4;
+      height: 330px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: #1b0915;
+      box-shadow: 0 18px 55px rgba(0,0,0,.3);
+    }
+    .photo:nth-child(1), .photo:nth-child(5) { grid-column: span 4; }
+    .photo:nth-child(2) { grid-column: span 5; }
+    .photo:nth-child(3) { grid-column: span 3; }
+    .photo:nth-child(4) { grid-column: span 7; height: 290px; }
+    .photo:nth-child(5) { grid-column: span 5; height: 290px; }
+    .photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease, filter .7s ease; }
+    .photo:hover img { transform: scale(1.06); filter: saturate(1.08); }
+    .photo::after { content:""; position:absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(10,2,7,.86)); }
+    .photo span {
+      position:absolute;
+      z-index:2;
+      left:18px;
+      bottom:16px;
+      max-width: calc(100% - 36px);
+      color:white;
+      font-family:"Cormorant Garamond",serif;
+      font-size:20px;
+    }
+
+    .letter {
+      width: min(900px, 100%);
+      position: relative;
+      padding: 55px 58px 50px;
+      border-radius: 30px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(20px, 3vw, 25px);
+      line-height: 1.65;
+      color: #ead9e2;
+    }
+    .letter::before {
+      content: "“";
+      position: absolute;
+      top: -18px;
+      left: 24px;
+      color: #ff73a8;
+      font-size: 100px;
+      opacity: .28;
+    }
+    .signature { display: block; margin-top: 22px; color: #ffb2cf; text-align: right; }
+
+    .timeline { width: min(900px, 100%); position: relative; }
+    .timeline::before { content:""; position:absolute; left:18px; top:8px; bottom:8px; width:1px; background:linear-gradient(#ff669f, transparent); }
+    .event { position:relative; margin:0 0 16px 48px; padding:24px 28px; border-radius:20px; }
+    .event::before {
+      content:"";
+      position:absolute;
+      left:-37px;
+      top:32px;
+      width:13px;
+      height:13px;
+      border:3px solid #140611;
+      border-radius:50%;
+      background:#ff67a2;
+      box-shadow:0 0 20px #ff67a2;
+    }
+    .event h3 { font-family:"Cormorant Garamond",serif; font-size:29px; color:#ffc0d8; }
+    .event p { margin-top:5px; color:var(--muted); font-size:13px; line-height:1.75; }
+
+    .promises { width: min(860px, 100%); padding: 20px 36px; border-radius:28px; }
+    .promise {
+      display:flex;
+      align-items:center;
+      gap:14px;
+      min-height:66px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      color:#dfccd5;
+      font-size:14px;
+    }
+    .promise:last-child { border-bottom:0; }
+    .promise i { color:#ff72a7; font-style:normal; }
+
+    .counter { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; width:min(660px,100%); margin:24px auto 0; }
+    .time { padding:16px 8px; border-radius:18px; text-align:center; }
+    .time b { display:block; color:#ffc2da; font-family:"Cormorant Garamond",serif; font-size:34px; }
+    .time span { color:#ad96a2; font-size:9px; letter-spacing:2px; }
+
+    .surprise { width:min(860px,100%); padding:48px 30px; border-radius:30px; text-align:center; }
+    .gift {
+      display:inline-grid;
+      place-items:center;
+      width:150px;
+      height:150px;
+      border:0;
+      border-radius:50%;
+      background:transparent;
+      font-size:90px;
+      filter:drop-shadow(0 18px 30px rgba(255,64,140,.22));
+      cursor:pointer;
+      animation:breathe 1.8s ease-in-out infinite;
+    }
+    @keyframes breathe { 50% { transform:translateY(-9px) rotate(3deg) scale(1.04); } }
+    .secret {
+      display:none;
+      max-width:700px;
+      margin:20px auto 0;
+      font-family:"Cormorant Garamond",serif;
+      font-size:clamp(21px,3vw,29px);
+      line-height:1.55;
+      color:#f5dbe6;
+      animation:appear .8s ease both;
+    }
+    @keyframes appear { from { opacity:0; transform:translateY(15px); } to { opacity:1; transform:none; } }
+
+    .final { min-height:90svh; background:radial-gradient(circle at center, rgba(255,63,139,.12), transparent 38%); text-align:center; }
+    .final h2 { font-family:"Cormorant Garamond",serif; font-size:clamp(54px,10vw,110px); line-height:.92; }
+    .final h2 span { color:#ff9bc2; }
+    .final p { max-width:670px; margin:24px auto 0; color:var(--muted); line-height:1.9; }
+
+    footer { padding:32px 20px; border-top:1px solid rgba(255,255,255,.07); color:#947d8a; text-align:center; font-size:11px; }
+
+    .particle { position:fixed; z-index:200; pointer-events:none; animation:rise 5s linear forwards; }
+    @keyframes rise {
+      from { transform:translateY(0) rotate(0) scale(.6); opacity:0; }
+      15% { opacity:.9; }
+      to { transform:translateY(-110vh) translateX(70px) rotate(180deg) scale(1.15); opacity:0; }
+    }
+
+    .reveal { opacity:0; transform:translateY(30px); transition:opacity .8s ease, transform .8s ease; }
+    .reveal.visible { opacity:1; transform:none; }
+    #toast {
+      position:fixed;
+      z-index:1000;
+      left:50%;
+      bottom:24px;
+      max-width:calc(100% - 30px);
+      transform:translate(-50%,30px);
+      opacity:0;
+      padding:12px 18px;
+      border:1px solid rgba(255,170,205,.25);
+      border-radius:30px;
+      background:#24101d;
+      color:#ffd6e7;
+      font-size:12px;
+      transition:.35s;
+    }
+    #toast.show { transform:translate(-50%,0); opacity:1; }
+
+    @media (max-width: 800px) {
+      section { padding:90px 18px; }
+      .navbar { top:10px; width:calc(100% - 20px); height:54px; }
+      .brand { font-size:20px; }
+      .nav-links a { display:none; }
+      .cards { grid-template-columns:1fr; }
+      .card { min-height:220px; }
+      .gallery { grid-template-columns:1fr 1fr; }
+      .photo, .photo:nth-child(n) { grid-column:span 1; height:260px; }
+      .photo:nth-child(4), .photo:nth-child(5) { height:260px; }
+      .letter { padding:42px 26px 36px; }
+      .counter { grid-template-columns:repeat(2,1fr); }
+    }
+
+    @media (max-width: 520px) {
+      .hero h1 { letter-spacing:-3px; }
+      .hero-copy { line-height:1.75; }
+      .heading h2 { font-size:45px; }
+      .gallery { grid-template-columns:1fr; }
+      .photo, .photo:nth-child(n) { grid-column:span 1; height:320px; }
+      .promises { padding:10px 22px; }
+      .promise { align-items:flex-start; padding:16px 0; line-height:1.55; }
+      .timeline::before { left:10px; }
+      .event { margin-left:32px; padding:21px; }
+      .event::before { left:-29px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior:auto; }
+      *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <nav class="navbar" aria-label="Main navigation">
+    <a class="brand" href="#top">Rani <span style="color:#ff91bc">♥</span></a>
+    <div class="nav-links">
+      <a href="#about">Why you</a>
+      <a href="#memories">Memories</a>
+      <a href="#letter">Letter</a>
+      <a href="rani.html">Our story</a>
+      <button class="music" id="musicBtn" type="button" onclick="toggleMusic()">♪ Song</button>
+    </div>
+  </nav>
+  <audio id="song" loop><source src="song.mp3" type="audio/mpeg"></audio>
+  <div id="toast" role="status"></div>
+
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="eyebrow">A little universe made only for you</div>
+      <h1>Rani</h1>
+      <div class="script">my favourite feeling</div>
+      <p class="hero-copy">Some stories are written with words. Ours is written with smiles, late conversations, silly moments, little fights and a whole lot of love.</p>
+      <div class="actions">
+        <a class="btn primary" href="#about">Enter our world ♡</a>
+        <a class="btn" href="rani.html">Read our story ✨</a>
+        <a class="btn" href="#surprise">A surprise for you 🎁</a>
+      </div>
+    </div>
+    <div class="scroll-cue">SCROLL TO EXPLORE <span>↓</span></div>
+  </section>
+
+  <section id="about">
+    <div class="heading reveal">
+      <div class="chapter">Chapter One</div>
+      <h2>Why you're special</h2>
+      <p>There are thousands of reasons, but these are a few that my heart remembers first.</p>
+    </div>
+    <div class="cards">
+      <article class="card glass reveal"><div class="card-number">01 / 03</div><div class="icon">😊</div><h3>Your Smile</h3><p>Ek simple si smile bhi mera pura mood change kar deti hai. Tumhari smile sach mein bahut powerful hai.</p></article>
+      <article class="card glass reveal"><div class="card-number">02 / 03</div><div class="icon">🫶</div><h3>Your Heart</h3><p>Tumhari caring nature, softness aur apno ke liye sochna — ye sab tumhe aur bhi beautiful banata hai.</p></article>
+      <article class="card glass reveal"><div class="card-number">03 / 03</div><div class="icon">🌙</div><h3>Your Presence</h3><p>Tumhare saath normal moments bhi special memories ban jaate hain. Bas tumhara hona hi kaafi hai.</p></article>
+    </div>
+  </section>
+
+  <section id="memories">
+    <div class="heading reveal">
+      <div class="chapter">Chapter Two</div>
+      <h2>Our little gallery</h2>
+      <p>In these frames, a thousand feelings that words can never fully explain.</p>
+    </div>
+    <div class="gallery reveal">
+      <div class="photo"><img src="1.jpg" alt="Rani memory one"><span>That smile I could see forever</span></div>
+      <div class="photo"><img src="2.jpg" alt="Rani memory two"><span>A moment worth keeping</span></div>
+      <div class="photo"><img src="3.jpg" alt="Rani memory three"><span>My favourite person</span></div>
+      <div class="photo"><img src="4.jpg" alt="Rani memory four"><span>Just you being you</span></div>
+      <div class="photo"><img src="5.jpg" alt="Rani memory five"><span>Endless feelings in one frame</span></div>
+    </div>
+  </section>
+
+  <section id="letter">
+    <div class="heading reveal">
+      <div class="chapter">Chapter Three</div>
+      <h2>A letter for Rani</h2>
+    </div>
+    <div class="letter glass reveal">
+      Dear Rani,<br><br>
+      Kabhi-kabhi kisi ko batane ke liye words genuinely kam pad jaate hain ki woh kitna important hai. Tum meri life ka woh beautiful part ho jiske bina bahut si memories incomplete lagti hain.
+      <br><br>
+      Mujhe tumhari smile pasand hai, tumhari random baatein pasand hain, tumhara care karna pasand hai aur sabse zyada woh feeling pasand hai jo tumhare saath hone par hoti hai.
+      <br><br>
+      Main perfect hone ka promise nahi karta. Bas itna promise karta hoon ki tumhare happy days mein tumhare saath hasunga aur difficult days mein tumhara haath pakadne ki koshish karunga.
+      <br><br>
+      Tumhari value kisi ek special day se decide nahi hoti. Tum har normal day ko special banane wali person ho.
+      <br>
+      <strong>Happy Girlfriend Day, Rani. ❤️</strong>
+      <span class="signature">— with all my heart</span>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="heading reveal">
+      <div class="chapter">Chapter Four</div>
+      <h2>Our story</h2>
+      <p>Some chapters become memories, and the best ones are still waiting to be written.</p>
+    </div>
+    <div class="timeline reveal">
+      <article class="event glass"><h3>🌸 The beginning</h3><p>Woh moment jab ek normal connection dheere-dheere ek beautiful story banne laga.</p></article>
+      <article class="event glass"><h3>😂 The crazy conversations</h3><p>Random talks, hasi-mazaak, teasing aur woh conversations jo khatam hone ka naam hi nahi leti.</p></article>
+      <article class="event glass"><h3>💗 The memories</h3><p>Chhoti-chhoti moments jo us waqt ordinary lage, lekin aaj bahut precious hain.</p></article>
+      <article class="event glass"><h3>♾️ More chapters ahead</h3><p>Story abhi khatam nahi hui. Best memories shayad abhi likhi hi nahi gayi hain.</p></article>
+    </div>
+  </section>
+
+  <section id="promises">
+    <div class="heading reveal">
+      <div class="chapter">Chapter Five</div>
+      <h2>My little promises</h2>
+      <p>Perfect relationship ka promise nahi — honest effort ka promise.</p>
+    </div>
+    <div class="promises glass reveal">
+      <div class="promise"><i>♥</i><span>Tumhari respect hamesha karunga.</span></div>
+      <div class="promise"><i>♥</i><span>Tumhari happiness ko genuinely important samjhunga.</span></div>
+      <div class="promise"><i>♥</i><span>Problems aayein to baat karke solve karne ki koshish karunga.</span></div>
+      <div class="promise"><i>♥</i><span>Tumhare dreams aur goals ko dil se support karunga.</span></div>
+      <div class="promise"><i>♥</i><span>Tumhe kabhi taken for granted na lene ki koshish karunga.</span></div>
+      <div class="promise"><i>♥</i><span>Tumhe tum hone ke liye kabhi change karne ko nahi kahunga.</span></div>
+    </div>
+  </section>
+
+  <section id="surprise">
+    <div class="heading reveal">
+      <div class="chapter">Final chapter</div>
+      <h2>One last surprise</h2>
+      <p>Gift box ko tap karo. Kuch words sirf tumhare liye hain.</p>
+    </div>
+    <div class="surprise glass reveal">
+      <button class="gift" type="button" onclick="reveal()" aria-label="Open your surprise">🎁</button>
+      <div class="secret" id="secret">
+        Rani… ❤️<br><br>
+        Tum meri favourite notification, favourite conversation aur favourite person ho.<br><br>
+        Agar kabhi tumhe lage ki tum ordinary ho, ek baar meri nazar se khud ko dekhna. Tum bahut, bahut special ho.
+        <br><br><strong>Ab smile karo… kyunki tumhari smile meri favourite cheez hai. 🌹</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="eyebrow">Made with a lot of love</div>
+    <h2>Happy Girlfriend Day,<br><span>Rani ❤️</span></h2>
+    <p>Thank you for being one of the most beautiful chapters of my life. Here's to more laughs, more memories and many more chapters together.</p>
+    <div class="actions"><a class="btn primary" href="#top">Revisit our little world ↟</a></div>
+  </section>
+
+  <footer>Made especially for <strong style="color:#ffd0e2">Rani ❤️</strong><br><br><a href="rani.html" style="color:#ffb2cf;text-decoration:none">Read the story behind these memories ↗</a><br><br>© Your Love Story • Keep smiling 🌙</footer>
+
+  <script>
+    const song = document.getElementById('song');
+    const musicBtn = document.getElementById('musicBtn');
+    const progress = document.getElementById('progress');
+
+    window.addEventListener('scroll', () => {
+      const height = document.documentElement.scrollHeight - innerHeight;
+      progress.style.width = (height > 0 ? (scrollY / height) * 100 : 0) + '%';
+    });
+
+    function toggleMusic() {
+      if (song.paused) {
+        song.play().then(() => {
+          musicBtn.textContent = '❚❚ Pause';
+        }).catch(() => toast('Song abhi open nahi ho paayi. song.mp3 folder mein check karo.'));
+      } else {
+        song.pause();
+        musicBtn.textContent = '♪ Song';
+      }
+    }
+
+    function toast(message) {
+      const box = document.getElementById('toast');
+      box.textContent = message;
+      box.classList.add('show');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => box.classList.remove('show'), 3000);
+    }
+
+    function reveal() {
+      const secret = document.getElementById('secret');
+      const gift = document.querySelector('.gift');
+      secret.style.display = 'block';
+      gift.textContent = '💝';
+      gift.style.animation = 'none';
+
+      for (let i = 0; i < 38; i++) {
+        const particle = document.createElement('span');
+        particle.className = 'particle';
+        particle.textContent = ['❤️','💗','💕','✨','🌹','💖'][Math.floor(Math.random() * 6)];
+        particle.style.left = Math.random() * 100 + 'vw';
+        particle.style.top = (70 + Math.random() * 30) + 'vh';
+        particle.style.fontSize = (14 + Math.random() * 22) + 'px';
+        particle.style.animationDuration = (2.5 + Math.random() * 3) + 's';
+        document.body.appendChild(particle);
+        setTimeout(() => particle.remove(), 5500);
+      }
+      toast('Surprise unlocked for Rani 💗');
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => {
+        const particle = document.createElement('span');
+        particle.className = 'particle';
+        particle.textContent = ['♥','✦','♡'][Math.floor(Math.random() * 3)];
+        particle.style.left = Math.random() * 100 + 'vw';
+        particle.style.top = '105vh';
+        particle.style.fontSize = (8 + Math.random() * 14) + 'px';
+        particle.style.animationDuration = (7 + Math.random() * 5) + 's';
+        particle.style.opacity = '.5';
+        document.body.appendChild(particle);
+        setTimeout(() => particle.remove(), 12000);
+      }, 1100);
+    }
+  </script>
+</body>
+</html>
